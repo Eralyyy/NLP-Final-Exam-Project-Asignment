@@ -1,0 +1,13 @@
+.venv/
+models/
+run.log
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+data/
+kaggle/
+outputs/
+*.pdf
+*.zip
+*.executed.ipynb
+.env

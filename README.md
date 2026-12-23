@@ -36,10 +36,12 @@ Short version:
 - embeddings beat BM25 at rank 1, the re-ranker gives the biggest single improvement
 - fine-tuning on 920 generated questions: MiniLM MRR 0.842 -> 0.877, almost the same as the final pipeline but 7x faster
 - RAG beats the same model without retrieval on 79% of questions (BERTScore); ROUGE-L goes from ~0.18-0.27 to ~0.31-0.36
-- the re-ranker score separates 4 of 5 off-topic questions (score below -7), the app uses this for the "not covered" warning
+- RAG refuses all 5 off-topic questions (closed-book refuses none) and cites slides in 85% of answers
+- weak point: it also wrongly refuses 11 of 80 course questions, in 9 of them the right slide was in the context. Combining the LLM refusal with the re-ranker score removed these false refusals (confusion matrices in section 7.1 of the notebook)
 
 ![Retrievers](figures/exp1_retrievers.png)
 ![Generation](figures/exp4_generation.png)
+![Refusal confusion matrices](figures/exp4_refusal_confusion.png)
 
 More plots, the chunking experiment, training curves and error analysis are in the notebook.
 
